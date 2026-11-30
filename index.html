@@ -97,6 +97,78 @@
   @media (min-width:700px) { .callbar { display:none !important; } }
   @media (max-width:699px) { body.has-callbar { padding-bottom:96px; } }
   @media (max-width:420px) { .voice .play { min-width:100px; padding:12px 10px; } }
+  /* Pestañas */
+  .tabs { position:sticky; top:0; z-index:5; background:var(--bg); padding:6px 0 8px; margin:-6px 0 0; }
+  .tabs div { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:var(--soft); padding:4px; border-radius:14px; }
+  .tabs button { min-height:42px; padding:8px 4px; font-size:.9rem; background:none; color:var(--muted); border-radius:10px; }
+  .tabs button[aria-selected="true"] { background:var(--card); color:var(--text); box-shadow:var(--shadow); }
+  .tab { display:grid; gap:14px; }
+  body:not(.on-demo) .callbar { display:none !important; }
+  body:not(.on-demo).has-callbar { padding-bottom:48px; }
+
+  /* Guías */
+  .lead { font-size:1.08rem; line-height:1.45; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stat { background:var(--accent-soft); border-radius:12px; padding:12px 8px; text-align:center; }
+  .stat b { display:block; font-size:1.25rem; color:var(--accent); line-height:1.2; }
+  .stat span { font-size:.8rem; color:var(--muted); line-height:1.25; display:block; margin-top:4px; }
+  .list { list-style:none; padding:0; display:grid; gap:10px; }
+  .list li { display:flex; gap:12px; align-items:flex-start; }
+  .list .ic { flex:none; width:34px; height:34px; border-radius:10px; background:var(--soft); display:grid; place-items:center; font-size:1.1rem; }
+  .list b { display:block; } .list span { color:var(--muted); font-size:.9rem; }
+  .compare { width:100%; border-collapse:collapse; font-size:.9rem; }
+  .compare th, .compare td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .compare th { font-size:.8rem; color:var(--muted); font-weight:600; }
+  .compare td:last-child { color:var(--ok); font-weight:650; }
+  .say { background:var(--soft); border-radius:12px; padding:12px 14px; font-size:.95rem; }
+  .say::before { content:"Dilo así: "; font-weight:700; color:var(--accent); }
+
+  /* Diagramas */
+  .hub { display:grid; gap:10px; justify-items:center; }
+  .node { border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; background:var(--card); text-align:center; font-weight:650; }
+  .node.main { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); padding:14px 22px; font-size:1.05rem; }
+  .arrow { color:var(--muted); font-size:1.2rem; line-height:1; }
+  .spokes { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; }
+  .spoke { border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:grid; gap:2px; }
+  .spoke b { font-size:.95rem; } .spoke span { color:var(--muted); font-size:.82rem; line-height:1.3; }
+  .flow { list-style:none; padding:0; display:grid; gap:0; counter-reset:f; }
+  .flow li { position:relative; padding:0 0 18px 46px; counter-increment:f; }
+  .flow li::before { content:counter(f); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-weight:700; }
+  .flow li::after { content:""; position:absolute; left:15px; top:34px; bottom:2px; width:2px; background:var(--line); }
+  .flow li:last-child { padding-bottom:0; } .flow li:last-child::after { display:none; }
+  .flow b { display:block; } .flow span { color:var(--muted); font-size:.9rem; }
+
+  /* Preguntas */
+  .faq details { border-bottom:1px solid var(--line); padding:4px 0; }
+  .faq details:last-child { border-bottom:0; }
+  .faq summary { cursor:pointer; font-weight:650; min-height:44px; display:flex; align-items:center; gap:8px; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; margin-left:auto; color:var(--accent); font-size:1.3rem; font-weight:500; }
+  .faq details[open] summary::after { content:"–"; }
+  .faq p, .faq ul { color:var(--text); font-size:.95rem; padding:0 0 12px; }
+  .faq ul { padding-left:20px; display:grid; gap:4px; }
+
+  /* Precios */
+  .calc { display:grid; gap:10px; }
+  .calc-row { display:flex; gap:10px; align-items:center; }
+  .calc input { width:110px; min-height:52px; font:inherit; font-size:1.3rem; font-weight:700; text-align:center; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--text); }
+  .result { background:var(--accent-soft); border-radius:12px; padding:14px; }
+  .result b { font-size:1.1rem; } .result .price { font-size:1.6rem; font-weight:800; color:var(--accent); }
+  .plans { display:grid; gap:10px; }
+  .plan { border:1.5px solid var(--line); border-radius:14px; padding:14px; display:grid; gap:4px; position:relative; }
+  .plan.pick { border-color:var(--accent); background:var(--accent-soft); }
+  .plan .top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .plan .name { font-weight:750; font-size:1.05rem; } .plan .price { font-weight:800; font-size:1.25rem; }
+  .plan .price small { font-size:.8rem; font-weight:500; color:var(--muted); }
+  .plan .cap { font-size:.92rem; } .plan .for { color:var(--muted); font-size:.85rem; }
+  .notes { font-size:.88rem; color:var(--muted); display:grid; gap:4px; padding-left:18px; }
+  .addons { display:grid; gap:8px; }
+  .addon { border:1px solid var(--line); border-radius:12px; padding:12px; display:grid; gap:4px; }
+  .addon .top { display:flex; gap:10px; align-items:flex-start; }
+  .addon .top span:first-child { font-size:1.2rem; }
+  .addon b { display:block; } .addon .what { color:var(--muted); font-size:.85rem; }
+  .addon .cost { display:flex; gap:14px; flex-wrap:wrap; font-size:.88rem; padding-left:30px; }
+  .addon .cost span b { display:inline; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -109,6 +181,15 @@
     </div>
     <span class="pill" id="pill"><span class="dot"></span><span id="pillText">Apagado</span></span>
   </header>
+
+  <nav class="tabs" aria-label="Secciones"><div role="tablist">
+    <button role="tab" id="t-demo" aria-controls="tab-demo" aria-selected="true">Demo</button>
+    <button role="tab" id="t-producto" aria-controls="tab-producto" aria-selected="false">Producto</button>
+    <button role="tab" id="t-tecnico" aria-controls="tab-tecnico" aria-selected="false">Técnico</button>
+    <button role="tab" id="t-precios" aria-controls="tab-precios" aria-selected="false">Precios</button>
+  </div></nav>
+
+  <div class="tab" id="tab-demo" role="tabpanel" aria-labelledby="t-demo">
 
   <section class="card" aria-labelledby="s1">
     <div class="step-head"><div class="num" id="n1">1</div>
@@ -185,6 +266,151 @@
       </div>
     </details>
   </section>
+  </div>
+
+  <!-- ============ PRODUCTO ============ -->
+  <div class="tab" id="tab-producto" role="tabpanel" aria-labelledby="t-producto" hidden>
+    <section class="card">
+      <h2>¿Qué es Natalia?</h2>
+      <p class="lead">Una recepcionista con inteligencia artificial que <b>contesta el teléfono del negocio</b>, atiende al cliente y deja la cita o el pedido listo.</p>
+      <div class="stats">
+        <div class="stat"><b>24/7</b><span>Contesta de día, de noche y en festivos</span></div>
+        <div class="stat"><b>Varias</b><span>llamadas al mismo tiempo</span></div>
+        <div class="stat"><b>~2 s</b><span>en responder, como una persona</span></div>
+      </div>
+      <p class="say">«Es como tener una recepcionista que nunca se cansa, nunca falta y contesta varias llamadas a la vez».</p>
+    </section>
+
+    <section class="card">
+      <h2>Lo que hace en cada llamada</h2>
+      <ul class="list">
+        <li><span class="ic">📞</span><div><b>Contesta y atiende</b><span>Saluda con el nombre del negocio y pregunta qué necesita el cliente.</span></div></li>
+        <li><span class="ic">📅</span><div><b>Agenda citas y toma pedidos</b><span>Busca horario libre, aparta la cita o arma el pedido completo.</span></div></li>
+        <li><span class="ic">💬</span><div><b>Resuelve dudas</b><span>Precios, horarios, dirección, servicios. Solo lo que el negocio le dio.</span></div></li>
+        <li><span class="ic">✅</span><div><b>Confirma antes de guardar</b><span>Repite el resumen («¿es correcto?») para no cometer errores.</span></div></li>
+        <li><span class="ic">🗣️</span><div><b>Habla natural</b><span>Español mexicano, con la voz que el negocio elija.</span></div></li>
+        <li><span class="ic">🔁</span><div><b>Mismo número de siempre</b><span>El negocio no cambia su teléfono: sus llamadas se pasan a Natalia.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Como tener varias recepcionistas</h2>
+      <p>Una persona contesta <b>una llamada a la vez</b>; si entra otra, suena ocupado o nadie contesta. Natalia contesta <b>varias al mismo tiempo</b>, a cualquier hora.</p>
+      <table class="compare">
+        <thead><tr><th></th><th>Recepcionista</th><th>Natalia</th></tr></thead>
+        <tbody>
+          <tr><th>Costo al mes</th><td>$12,000 – $18,000</td><td>desde $2,490</td></tr>
+          <tr><th>Horario</th><td>8 horas</td><td>24 horas, 7 días</td></tr>
+          <tr><th>Llamadas a la vez</th><td>1</td><td>Varias</td></tr>
+          <tr><th>Faltas y vacaciones</th><td>Sí</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p class="say">«Cada llamada que nadie contesta es un cliente que se va con la competencia».</p>
+    </section>
+
+    <section class="card">
+      <h2>Se conecta con lo que el negocio ya usa</h2>
+      <p class="hint">Además de contestar, Natalia puede mandar la información a otros sistemas. Esto se arma a la medida (ver Precios → Complementos).</p>
+      <div class="hub" aria-label="Diagrama: la llamada llega a Natalia y Natalia envía la información a otros sistemas">
+        <div class="node">📞 El cliente llama</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node main">Natalia</div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="spokes">
+          <div class="spoke"><b>💬 WhatsApp</b><span>Le manda al cliente su confirmación o recordatorio.</span></div>
+          <div class="spoke"><b>📅 Calendario</b><span>Aparta la cita en el Google Calendar del negocio.</span></div>
+          <div class="spoke"><b>👥 CRM</b><span>Guarda al cliente en su sistema de ventas.</span></div>
+          <div class="spoke"><b>🧾 Punto de venta</b><span>Manda el pedido directo a caja o cocina.</span></div>
+          <div class="spoke"><b>📊 Excel o base de datos</b><span>Anota cada llamada, cita o pedido.</span></div>
+          <div class="spoke"><b>✉️ Correo</b><span>Avisa al encargado cuando pasa algo importante.</span></div>
+        </div>
+      </div>
+      <p class="say">«Natalia contesta y además deja todo anotado donde tú ya trabajas».</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Respuestas rápidas</h2>
+      <details><summary>¿Se nota que es un robot?</summary><p>Suena natural y conversa como persona. Si el cliente pregunta, responde con honestidad que es la asistente virtual del negocio.</p></details>
+      <details><summary>¿Y si no le entiende al cliente?</summary><p>Le pide que repita o pregunta con otras palabras. Si se configura, puede pasar la llamada a una persona.</p></details>
+      <details><summary>¿Puede inventar cosas?</summary><p>No. Solo dice precios, horarios y datos que el negocio le dio. Si no sabe algo, lo dice.</p></details>
+      <details><summary>¿Tengo que cambiar mi número?</summary><p>No. Se activa un desvío en la línea del negocio y sus llamadas llegan a Natalia.</p></details>
+      <details><summary>¿En cuánto tiempo queda lista?</summary><p>Entre 3 y 7 días hábiles, según lo que haya que conectar.</p></details>
+      <details><summary>¿Sirve para mi negocio?</summary><p>Si el negocio recibe llamadas para agendar, pedir o preguntar lo mismo una y otra vez, sí: clínicas, consultorios, barberías, restaurantes, talleres, call centers.</p></details>
+    </section>
+  </div>
+
+  <!-- ============ TÉCNICO ============ -->
+  <div class="tab" id="tab-tecnico" role="tabpanel" aria-labelledby="t-tecnico" hidden>
+    <section class="card">
+      <h2>Por si te preguntan algo técnico</h2>
+      <p class="hint">No necesitas saberlo de memoria. Abre la pregunta y explícalo con tus palabras.</p>
+      <h2 style="margin-top:4px">Cómo viaja una llamada</h2>
+      <ol class="flow">
+        <li><b>El cliente marca el número de siempre</b><span>El del negocio, el que ya tiene en sus tarjetas y Google.</span></li>
+        <li><b>La línea la pasa a Natalia</b><span>Con un desvío de llamadas. En Telmex se llama «Sígueme».</span></li>
+        <li><b>Natalia escucha, entiende y responde</b><span>Tarda unos 2 segundos en contestar cada frase.</span></li>
+        <li><b>Guarda la cita o el pedido y se despide</b><span>Confirma con el cliente antes de guardar.</span></li>
+      </ol>
+    </section>
+
+    <section class="card faq">
+      <details><summary>¿Cómo se pasa la llamada a Natalia?</summary>
+        <p>Con el desvío de llamadas de la línea del negocio. Se puede elegir:</p>
+        <ul><li><b>Siempre:</b> Natalia contesta todo.</li><li><b>Si nadie contesta:</b> suena primero en el negocio y, si no contestan, pasa a Natalia.</li><li><b>Si está ocupado:</b> cuando ya hay alguien en otra llamada.</li></ul>
+        <p class="say">«Tu número no cambia. Solo le decimos a tu línea que, cuando no puedas contestar, pase la llamada a Natalia».</p></details>
+      <details><summary>¿Cuántas llamadas contesta al mismo tiempo?</summary>
+        <p>Probamos <b>3 llamadas al mismo tiempo</b> y las tres se atendieron bien, cada una con su conversación, respondiendo en unos 2 segundos. Para negocios con mucho volumen se usa un servidor más grande.</p>
+        <p>Ojo: algunas líneas (como Telmex) solo desvían cierto número de llamadas a la vez. Para mucho volumen conviene usar directamente el número de Natalia.</p></details>
+      <details><summary>¿Qué tecnología usa?</summary>
+        <ul><li><b>Telnyx:</b> la compañía telefónica que recibe la llamada.</li><li><b>OpenAI</b> (los creadores de ChatGPT): la inteligencia que entiende y decide qué contestar.</li><li><b>Fish Audio:</b> le da la voz natural.</li></ul>
+        <p class="say">«Usa la misma inteligencia artificial de ChatGPT, pero entrenada para atender tu negocio por teléfono».</p></details>
+      <details><summary>¿Cómo evita errores?</summary>
+        <ul><li>Repite el resumen y espera un «sí» antes de guardar.</li><li>Solo usa los precios, horarios y productos del negocio.</li><li>Revisa que el horario esté libre o que haya existencia antes de confirmar.</li><li>Si el cliente la interrumpe para corregir, se detiene y escucha.</li><li>No pide datos delicados: tarjetas, contraseñas ni INE.</li><li>En una clínica, si alguien describe una urgencia, le indica llamar al 911.</li></ul></details>
+      <details><summary>¿Qué pasa si algo falla?</summary>
+        <p>Si falla internet o un servicio, Natalia avisa con amabilidad que hubo un problema y termina la llamada en orden; nunca deja al cliente en silencio. Revisamos que todo funcione.</p></details>
+      <details><summary>¿Funciona con ruido o acentos?</summary>
+        <p>Sí. Filtra el ruido de fondo y entiende el español de México. Si no escucha bien, pide que repitan.</p></details>
+      <details><summary>¿Se puede pasar la llamada a una persona?</summary>
+        <p>Sí, se configura para que, si el cliente lo pide o Natalia no puede resolver, transfiera la llamada a alguien del negocio.</p></details>
+      <details><summary>¿Guarda o graba las llamadas?</summary>
+        <p>Guarda lo necesario: la cita o el pedido. Grabar las llamadas es opcional. El negocio debe tener su aviso de privacidad, como con cualquier sistema.</p></details>
+      <details><summary>¿Cuánto puede durar una llamada?</summary>
+        <p>Hasta 5 minutos. Una cita o pedido normal toma entre 2 y 3 minutos.</p></details>
+    </section>
+  </div>
+
+  <!-- ============ PRECIOS ============ -->
+  <div class="tab" id="tab-precios" role="tabpanel" aria-labelledby="t-precios" hidden>
+    <section class="card">
+      <h2>¿Qué plan le conviene?</h2>
+      <p class="hint">Pregúntale al cliente cuántas llamadas recibe en un día normal.</p>
+      <div class="calc">
+        <div class="calc-row">
+          <input type="number" id="perDay" min="1" max="500" inputmode="numeric" value="6" aria-label="Llamadas al día">
+          <label for="perDay">llamadas al día<br><span class="hint">en promedio</span></label>
+        </div>
+        <div class="result" id="calcResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Planes mensuales</h2>
+      <div class="plans" id="plans"></div>
+      <ul class="notes">
+        <li>Precios en pesos, <b>más IVA</b>, por mes.</li>
+        <li><b>Alta e instalación: $3,500</b> una sola vez (gratis en contrato anual).</li>
+        <li>Cada llamada incluye hasta 4 minutos. Si se acaba el paquete, la llamada extra cuesta <b>$15</b>.</li>
+      </ul>
+      <p class="say">«Te recomiendo un plan con espacio de sobra, para que nunca se quede una llamada sin contestar».</p>
+    </section>
+
+    <section class="card">
+      <h2>Complementos a la medida</h2>
+      <p class="hint">Si el cliente menciona alguna de estas necesidades, ofrécele el complemento. Son precios aproximados; el equipo confirma la cotización final por escrito.</p>
+      <div class="addons" id="addons"></div>
+      <p class="say">«Además del teléfono, te podemos armar lo que necesites: WhatsApp, inventario o automatizar tareas. Lo cotizamos según tu caso».</p>
+    </section>
+  </div>
 </main>
 <div class="callbar" id="callbar" hidden aria-label="Llamada de demostración">
   <div><span id="callbarVoice">Contestará</span><b id="callbarText">—</b></div>
@@ -437,6 +663,84 @@
   $("backend").onchange = (e) => { const v = e.target.value.trim(); if (/^https:\/\//.test(v)) { store.set("backend", v); log("Servidor cambiado"); } };
   if (store.get("lastWake")) { $("lastWake").textContent = fmt(+store.get("lastWake")); $("took").textContent = `${store.get("took")} s`; }
   if (store.get("keep") === "1") { $("keep").checked = true; setKeep(true); }
+
+  // ---------- Pestañas ----------
+  const TABS = ["demo", "producto", "tecnico", "precios"];
+  function showTab(name, focus = false) {
+    if (!TABS.includes(name)) name = "demo";
+    for (const t of TABS) {
+      $("tab-" + t).hidden = t !== name;
+      $("t-" + t).setAttribute("aria-selected", String(t === name));
+      $("t-" + t).tabIndex = t === name ? 0 : -1;
+    }
+    document.body.classList.toggle("on-demo", name === "demo");
+    store.set("tab", name);
+    if (focus) $("t-" + name).focus();
+    window.scrollTo({ top: 0 });
+  }
+  TABS.forEach((t, i) => {
+    $("t-" + t).onclick = () => showTab(t);
+    $("t-" + t).onkeydown = (e) => {
+      if (e.key === "ArrowRight") showTab(TABS[(i + 1) % TABS.length], true);
+      if (e.key === "ArrowLeft") showTab(TABS[(i + TABS.length - 1) % TABS.length], true);
+    };
+  });
+  showTab(store.get("tab") || "demo");
+
+  // ---------- Precios ----------
+  const PLANS = [
+    { name: "Arranque", perDay: 5, perMonth: 150, price: 2490, for: "Consultorio, barbería o negocio chico" },
+    { name: "Negocio", perDay: 10, perMonth: 300, price: 4290, for: "Restaurante o clínica pequeña" },
+    { name: "Pro", perDay: 20, perMonth: 600, price: 7790, for: "Clínica con varios médicos o restaurante con mucho pedido" },
+    { name: "Alto volumen", perDay: 40, perMonth: 1200, price: 14990, for: "Cadenas y negocios con sucursales" },
+    { name: "Call center", perDay: 80, perMonth: 2500, price: 29990, from: true, for: "Call centers y empresas con mucho volumen (se cotiza)" },
+  ];
+  const ADDONS = [
+    ["💬", "Agente de WhatsApp", "Contesta mensajes, agenda y toma pedidos por WhatsApp.", "$9,000 – $15,000", "$1,500 + mensajes"],
+    ["🔔", "Confirmaciones y recordatorios", "Manda la confirmación de la cita y un recordatorio un día antes.", "$2,500", "Según volumen"],
+    ["📅", "Google Calendar, Sheets o Gmail", "Las citas y pedidos aparecen en sus herramientas de Google.", "$3,500 – $6,000", "$300"],
+    ["👥", "CRM o base de datos", "Guarda a cada cliente en su sistema (HubSpot, Zoho, Kommo, Odoo o propio).", "$8,000 – $20,000", "$600"],
+    ["🧾", "Punto de venta", "El pedido llega directo a caja o cocina.", "$10,000 – $25,000", "$800"],
+    ["🙋", "Pasar la llamada a una persona", "Si el cliente lo pide, transfiere la llamada al negocio.", "$2,000", "—"],
+    ["📍", "Número o sucursal adicional", "Otra línea o sucursal con su propia información.", "—", "$500"],
+    ["🎙️", "Voz de marca", "Una voz especial para el negocio.", "$3,000", "—"],
+    ["⚙️", "Automatización a medida", "Por ejemplo: avisar al encargado, generar reportes o enviar cotizaciones.", "$5,000 – $15,000", "$500"],
+    ["🧩", "Software a la medida", "Inventario, panel de control, app o sistema propio.", "Desde $30,000", "Mantenimiento 10%"],
+  ];
+  const money = (n) => "$" + n.toLocaleString("es-MX");
+  function renderPlans(pick) {
+    $("plans").replaceChildren(...PLANS.map((p) => {
+      const el = document.createElement("div"); el.className = "plan" + (p === pick ? " pick" : "");
+      el.innerHTML = '<div class="top"><span class="name"></span><span class="price"></span></div><div class="cap"></div><div class="for"></div>';
+      el.querySelector(".name").textContent = p.name + (p === pick ? " · recomendado" : "");
+      el.querySelector(".price").innerHTML = `${p.from ? "<small>desde </small>" : ""}${money(p.price)}<small> /mes</small>`;
+      el.querySelector(".cap").textContent = `Hasta ${p.perMonth.toLocaleString("es-MX")} llamadas al mes (unas ${p.perDay}${p.from ? " o más" : ""} al día)`;
+      el.querySelector(".for").textContent = p.for;
+      return el;
+    }));
+  }
+  function calc() {
+    const perDay = Math.max(0, Math.round(Number($("perDay").value) || 0));
+    if (!perDay) { $("calcResult").textContent = "Escribe cuántas llamadas recibe al día."; renderPlans(null); return; }
+    const need = perDay * 1.3; // 30% de espacio extra para los días con más llamadas
+    const plan = PLANS.find((p) => p.perDay >= need) || PLANS[PLANS.length - 1];
+    const r = $("calcResult"); r.replaceChildren();
+    const t = document.createElement("div"); t.innerHTML = `Recomendado: <b></b>`; t.querySelector("b").textContent = `Plan ${plan.name}`;
+    const pr = document.createElement("div"); pr.className = "price"; pr.textContent = `${plan.from ? "desde " : ""}${money(plan.price)} al mes + IVA`;
+    const why = document.createElement("div"); why.className = "hint";
+    why.textContent = plan.from
+      ? `Con ${perDay} llamadas al día conviene una cotización a la medida.`
+      : `Cubre hasta ${plan.perDay} llamadas al día. Hoy recibe ${perDay}, así que tiene espacio de sobra para los días con más llamadas.`;
+    r.append(t, pr, why); renderPlans(plan);
+  }
+  $("perDay").oninput = calc; calc();
+  $("addons").replaceChildren(...ADDONS.map(([ic, name, what, setup, monthly]) => {
+    const el = document.createElement("div"); el.className = "addon";
+    el.innerHTML = '<div class="top"><span></span><div><b></b><span class="what"></span></div></div><div class="cost"><span>Instalación: <b></b></span><span>Mensual: <b></b></span></div>';
+    el.querySelector(".top > span").textContent = ic; el.querySelector(".top b").textContent = name; el.querySelector(".what").textContent = what;
+    const [s, m] = el.querySelectorAll(".cost b"); s.textContent = setup; m.textContent = monthly;
+    return el;
+  }));
 </script>
 </body>
 </html>
