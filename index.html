@@ -318,7 +318,7 @@
       <table class="compare">
         <thead><tr><th></th><th>Recepcionista</th><th>Natalia</th></tr></thead>
         <tbody>
-          <tr><th>Costo al mes</th><td>$12,000 – $18,000</td><td>desde $2,490</td></tr>
+          <tr><th>Costo al mes</th><td>$12,000 – $18,000</td><td>desde $2,890</td></tr>
           <tr><th>Horario</th><td>8 horas</td><td>24 horas, 7 días</td></tr>
           <tr><th>Llamadas a la vez</th><td>1</td><td>Varias</td></tr>
           <tr><th>Faltas y vacaciones</th><td>Sí</td><td>No</td></tr>
@@ -420,9 +420,9 @@
       <h2>Planes mensuales</h2>
       <div class="plans" id="plans"></div>
       <ul class="notes">
-        <li>Precios en pesos, <b>más IVA</b>, por mes.</li>
-        <li><b>Alta e instalación: $3,500</b> una sola vez (gratis en contrato anual).</li>
-        <li>Cada llamada incluye hasta 4 minutos. Si se acaba el paquete, la llamada extra cuesta <b>$15</b>.</li>
+        <li>Precios en pesos, por mes.</li>
+        <li><b>Alta e instalación: $4,090</b> una sola vez (gratis en contrato anual).</li>
+        <li>Cada llamada incluye hasta 4 minutos. Si se acaba el paquete, la llamada extra cuesta <b>$18</b>.</li>
       </ul>
       <p class="say">«Te recomiendo un plan con espacio de sobra, para que nunca se quede una llamada sin contestar».</p>
     </section>
@@ -712,11 +712,11 @@
 
   // ---------- Precios ----------
   const PLANS = [
-    { name: "Arranque", perDay: 5, perMonth: 150, price: 2490, for: "Consultorio, barbería o negocio chico" },
-    { name: "Negocio", perDay: 10, perMonth: 300, price: 4290, for: "Restaurante o clínica pequeña" },
-    { name: "Pro", perDay: 20, perMonth: 600, price: 7790, for: "Clínica con varios médicos o restaurante con mucho pedido" },
-    { name: "Alto volumen", perDay: 40, perMonth: 1200, price: 14990, for: "Cadenas y negocios con sucursales" },
-    { name: "Call center", perDay: 80, perMonth: 2500, price: 29990, from: true, for: "Call centers y empresas con mucho volumen (se cotiza)" },
+    { name: "Arranque", perDay: 5, perMonth: 150, price: 2890, for: "Consultorio, barbería o negocio chico" },
+    { name: "Negocio", perDay: 10, perMonth: 300, price: 4990, for: "Restaurante o clínica pequeña" },
+    { name: "Pro", perDay: 20, perMonth: 600, price: 9090, for: "Clínica con varios médicos o restaurante con mucho pedido" },
+    { name: "Alto volumen", perDay: 40, perMonth: 1200, price: 17390, for: "Cadenas y negocios con sucursales" },
+    { name: "Call center", perDay: 80, perMonth: 2500, price: 34790, from: true, for: "Call centers y empresas con mucho volumen (se cotiza)" },
   ];
   const ADDONS = [
     ["chat", "Agente de WhatsApp", "Contesta mensajes, agenda y toma pedidos por WhatsApp.", "$9,000 – $15,000", "$1,500 + mensajes"],
@@ -749,7 +749,7 @@
     const plan = PLANS.find((p) => p.perDay >= need) || PLANS[PLANS.length - 1];
     const r = $("calcResult"); r.replaceChildren();
     const t = document.createElement("div"); t.innerHTML = `Recomendado: <b></b>`; t.querySelector("b").textContent = `Plan ${plan.name}`;
-    const pr = document.createElement("div"); pr.className = "price"; pr.textContent = `${plan.from ? "desde " : ""}${money(plan.price)} al mes + IVA`;
+    const pr = document.createElement("div"); pr.className = "price"; pr.textContent = `${plan.from ? "desde " : ""}${money(plan.price)} al mes`;
     const why = document.createElement("div"); why.className = "hint";
     why.textContent = plan.from
       ? `Con ${perDay} llamadas al día conviene una cotización a la medida.`
