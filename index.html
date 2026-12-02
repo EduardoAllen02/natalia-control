@@ -6,19 +6,24 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Demos en vivo · Natalia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
-    --bg:#ffffff; --card:#ffffff; --line:#e2e5ea; --text:#14161a; --muted:#5d6573; --soft:#eef0f3;
-    --accent:#2563eb; --accent-ink:#ffffff; --accent-soft:#e8efff;
+    /* Guía de ventas tipo app: fondo blanco, tarjetas sobrias, un solo azul; las frases para decir son lo único resaltado. */
+    --bg:#ffffff; --card:#ffffff; --line:#e6e6eb; --text:#1d1d1f; --muted:#6e6e73; --soft:#f5f5f7;
+    --accent:#0a66d8; --accent-ink:#ffffff; --accent-soft:#edf4fe; --say:#0b3d82;
     --ok:#15803d; --ok-soft:#e7f6ec; --warn:#b45309; --warn-soft:#fdf3e3; --bad:#b91c1c; --bad-soft:#fdecec;
-    --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+    --radius:20px; --shadow:0 1px 2px rgba(0,0,0,.04), 0 4px 14px rgba(0,0,0,.04);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   }
   * { box-sizing:border-box; margin:0; }
   html { -webkit-text-size-adjust:100%; }
-  body { background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:20px 16px 48px; }
+  body { background:var(--bg); color:var(--text); font:16px/1.55 var(--font); -webkit-font-smoothing:antialiased; padding-block:24px 56px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
   main { max-width:560px; margin:0 auto; display:grid; gap:14px; }
   header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 2px 6px; }
-  h1 { font-size:1.35rem; line-height:1.2; } .tagline { color:var(--muted); font-size:.92rem; }
+  h1 { font-size:1.6rem; line-height:1.15; font-weight:800; letter-spacing:-.025em; } .tagline { color:var(--muted); font-size:.92rem; }
   .pill { display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; padding:6px 12px; border-radius:999px; background:var(--soft); color:var(--muted); white-space:nowrap; }
   .pill .dot { width:9px; height:9px; border-radius:50%; background:currentColor; }
   .pill.ok { background:var(--ok-soft); color:var(--ok); } .pill.warn { background:var(--warn-soft); color:var(--warn); } .pill.bad { background:var(--bad-soft); color:var(--bad); }
@@ -26,11 +31,11 @@
   @keyframes pulse { 50% { opacity:.3; } }
   @media (prefers-reduced-motion: reduce) { .pill.warn .dot { animation:none; } }
 
-  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:grid; gap:14px; box-shadow:var(--shadow); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; display:grid; gap:14px; box-shadow:var(--shadow); min-width:0; }
   .step-head { display:flex; gap:12px; align-items:flex-start; }
   .num { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:.9rem; background:var(--accent-soft); color:var(--accent); }
   .num.done { background:var(--ok-soft); color:var(--ok); }
-  h2 { font-size:1.05rem; line-height:1.3; } .hint { color:var(--muted); font-size:.88rem; }
+  h2 { font-size:1.12rem; line-height:1.3; font-weight:700; letter-spacing:-.012em; text-wrap:balance; } .hint { color:var(--muted); font-size:.88rem; }
   .locked .body { display:none !important; }
 
   button, .btn { font:inherit; font-weight:650; border:0; border-radius:12px; min-height:48px; padding:12px 16px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
@@ -98,10 +103,10 @@
   @media (max-width:699px) { body.has-callbar { padding-bottom:96px; } }
   @media (max-width:420px) { .voice .play { min-width:100px; padding:12px 10px; } }
   /* Pestañas */
-  .tabs { position:sticky; top:0; z-index:5; background:var(--bg); padding:6px 0 8px; margin:-6px 0 0; }
+  .tabs { position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); padding:6px 0 8px; margin:-6px 0 0; }
   .tabs div { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:var(--soft); padding:4px; border-radius:14px; }
   .tabs button { min-height:42px; padding:8px 4px; font-size:.9rem; background:none; color:var(--muted); border-radius:10px; }
-  .tabs button[aria-selected="true"] { background:var(--card); color:var(--text); box-shadow:var(--shadow); }
+  .tabs button[aria-selected="true"] { background:var(--card); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.12); font-weight:700; }
   .tab { display:grid; gap:14px; }
   body:not(.on-demo) .callbar { display:none !important; }
   body:not(.on-demo).has-callbar { padding-bottom:48px; }
@@ -114,14 +119,25 @@
   .stat span { font-size:.8rem; color:var(--muted); line-height:1.25; display:block; margin-top:4px; }
   .list { list-style:none; padding:0; display:grid; gap:10px; }
   .list li { display:flex; gap:12px; align-items:flex-start; }
-  .list .ic { flex:none; width:34px; height:34px; border-radius:10px; background:var(--soft); display:grid; place-items:center; font-size:1.1rem; }
+  .list .ic { flex:none; width:38px; height:38px; border-radius:12px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; }
   .list b { display:block; } .list span { color:var(--muted); font-size:.9rem; }
   .compare { width:100%; border-collapse:collapse; font-size:.9rem; }
   .compare th, .compare td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
   .compare th { font-size:.8rem; color:var(--muted); font-weight:600; }
   .compare td:last-child { color:var(--ok); font-weight:650; }
-  .say { background:var(--soft); border-radius:12px; padding:12px 14px; font-size:.95rem; }
-  .say::before { content:"Dilo así: "; font-weight:700; color:var(--accent); }
+  .say { background:var(--accent-soft); color:var(--say); border-radius:16px; padding:18px 20px; font-size:1.12rem; line-height:1.45; font-weight:600; letter-spacing:-.01em; display:grid; gap:6px; }
+  .say::before { content:"Dilo así"; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  .tab-head { display:grid; gap:4px; padding:6px 2px 2px; }
+  .tab-head h2 { font-size:1.45rem; font-weight:800; letter-spacing:-.022em; }
+  .tab-head p { color:var(--muted); }
+  .i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .keys { background:var(--accent-soft); border-color:transparent; box-shadow:none; }
+  .keys h2 { color:var(--say); }
+  .keys .label { color:var(--accent); margin:0; }
+  .keys ol { list-style:none; padding:0; display:grid; }
+  .keys li { padding:14px 0; border-top:1px solid #d6e4f8; color:var(--say); font-size:1.12rem; line-height:1.45; font-weight:600; letter-spacing:-.01em; }
+  .keys li:first-child { border-top:0; padding-top:4px; }
+  .keys li small { display:block; color:var(--muted); font-size:.85rem; font-weight:500; margin-top:4px; letter-spacing:0; }
 
   /* Diagramas */
   .hub { display:grid; gap:10px; justify-items:center; }
@@ -130,7 +146,7 @@
   .arrow { color:var(--muted); font-size:1.2rem; line-height:1; }
   .spokes { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; }
   .spoke { border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; display:grid; gap:2px; }
-  .spoke b { font-size:.95rem; } .spoke span { color:var(--muted); font-size:.82rem; line-height:1.3; }
+  .spoke b { font-size:.95rem; display:flex; align-items:center; gap:6px; } .spoke b .i { color:var(--accent); width:18px; height:18px; } .spoke span { color:var(--muted); font-size:.82rem; line-height:1.3; }
   .flow { list-style:none; padding:0; display:grid; gap:0; counter-reset:f; }
   .flow li { position:relative; padding:0 0 18px 46px; counter-increment:f; }
   .flow li::before { content:counter(f); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center; font-weight:700; }
@@ -165,14 +181,15 @@
   .addons { display:grid; gap:8px; }
   .addon { border:1px solid var(--line); border-radius:12px; padding:12px; display:grid; gap:4px; }
   .addon .top { display:flex; gap:10px; align-items:flex-start; }
-  .addon .top span:first-child { font-size:1.2rem; }
+  .addon .top > span { color:var(--accent); padding-top:2px; }
   .addon b { display:block; } .addon .what { color:var(--muted); font-size:.85rem; }
-  .addon .cost { display:flex; gap:14px; flex-wrap:wrap; font-size:.88rem; padding-left:30px; }
+  .addon .cost { display:flex; gap:14px; flex-wrap:wrap; font-size:.88rem; padding-left:32px; }
   .addon .cost span b { display:inline; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></symbol></svg>
 <main>
   <header>
     <div>
@@ -190,6 +207,7 @@
   </div></nav>
 
   <div class="tab" id="tab-demo" role="tabpanel" aria-labelledby="t-demo">
+    <div class="tab-head"><h2>Prepara la demo</h2><p>Enciende, elige el negocio y la voz, y llama.</p></div>
 
   <section class="card" aria-labelledby="s1">
     <div class="step-head"><div class="num" id="n1">1</div>
@@ -270,6 +288,7 @@
 
   <!-- ============ PRODUCTO ============ -->
   <div class="tab" id="tab-producto" role="tabpanel" aria-labelledby="t-producto" hidden>
+    <div class="tab-head"><h2>Qué vendes</h2><p>Lo que hace Natalia y por qué le conviene al negocio.</p></div>
     <section class="card">
       <h2>¿Qué es Natalia?</h2>
       <p class="lead">Una recepcionista con inteligencia artificial que <b>contesta el teléfono del negocio</b>, atiende al cliente y deja la cita o el pedido listo.</p>
@@ -284,12 +303,12 @@
     <section class="card">
       <h2>Lo que hace en cada llamada</h2>
       <ul class="list">
-        <li><span class="ic">📞</span><div><b>Contesta y atiende</b><span>Saluda con el nombre del negocio y pregunta qué necesita el cliente.</span></div></li>
-        <li><span class="ic">📅</span><div><b>Agenda citas y toma pedidos</b><span>Busca horario libre, aparta la cita o arma el pedido completo.</span></div></li>
-        <li><span class="ic">💬</span><div><b>Resuelve dudas</b><span>Precios, horarios, dirección, servicios. Solo lo que el negocio le dio.</span></div></li>
-        <li><span class="ic">✅</span><div><b>Confirma antes de guardar</b><span>Repite el resumen («¿es correcto?») para no cometer errores.</span></div></li>
-        <li><span class="ic">🗣️</span><div><b>Habla natural</b><span>Español mexicano, con la voz que el negocio elija.</span></div></li>
-        <li><span class="ic">🔁</span><div><b>Mismo número de siempre</b><span>El negocio no cambia su teléfono: sus llamadas se pasan a Natalia.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Contesta y atiende</b><span>Saluda con el nombre del negocio y pregunta qué necesita el cliente.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Agenda citas y toma pedidos</b><span>Busca horario libre, aparta la cita o arma el pedido completo.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b>Resuelve dudas</b><span>Precios, horarios, dirección, servicios. Solo lo que el negocio le dio.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Confirma antes de guardar</b><span>Repite el resumen («¿es correcto?») para no cometer errores.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div><b>Habla natural</b><span>Español mexicano, con la voz que el negocio elija.</span></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg></span><div><b>Mismo número de siempre</b><span>El negocio no cambia su teléfono: sus llamadas se pasan a Natalia.</span></div></li>
       </ul>
     </section>
 
@@ -312,17 +331,17 @@
       <h2>Se conecta con lo que el negocio ya usa</h2>
       <p class="hint">Además de contestar, Natalia puede mandar la información a otros sistemas. Esto se arma a la medida (ver Precios → Complementos).</p>
       <div class="hub" aria-label="Diagrama: la llamada llega a Natalia y Natalia envía la información a otros sistemas">
-        <div class="node">📞 El cliente llama</div>
+        <div class="node">El cliente llama</div>
         <div class="arrow" aria-hidden="true">↓</div>
         <div class="node main">Natalia</div>
         <div class="arrow" aria-hidden="true">↓</div>
         <div class="spokes">
-          <div class="spoke"><b>💬 WhatsApp</b><span>Le manda al cliente su confirmación o recordatorio.</span></div>
-          <div class="spoke"><b>📅 Calendario</b><span>Aparta la cita en el Google Calendar del negocio.</span></div>
-          <div class="spoke"><b>👥 CRM</b><span>Guarda al cliente en su sistema de ventas.</span></div>
-          <div class="spoke"><b>🧾 Punto de venta</b><span>Manda el pedido directo a caja o cocina.</span></div>
-          <div class="spoke"><b>📊 Excel o base de datos</b><span>Anota cada llamada, cita o pedido.</span></div>
-          <div class="spoke"><b>✉️ Correo</b><span>Avisa al encargado cuando pasa algo importante.</span></div>
+          <div class="spoke"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</b><span>Le manda al cliente su confirmación o recordatorio.</span></div>
+          <div class="spoke"><b><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Calendario</b><span>Aparta la cita en el Google Calendar del negocio.</span></div>
+          <div class="spoke"><b><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>CRM</b><span>Guarda al cliente en su sistema de ventas.</span></div>
+          <div class="spoke"><b><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg>Punto de venta</b><span>Manda el pedido directo a caja o cocina.</span></div>
+          <div class="spoke"><b><svg class="i" aria-hidden="true"><use href="#i-table"/></svg>Excel o base de datos</b><span>Anota cada llamada, cita o pedido.</span></div>
+          <div class="spoke"><b><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Correo</b><span>Avisa al encargado cuando pasa algo importante.</span></div>
         </div>
       </div>
       <p class="say">«Natalia contesta y además deja todo anotado donde tú ya trabajas».</p>
@@ -341,46 +360,50 @@
 
   <!-- ============ TÉCNICO ============ -->
   <div class="tab" id="tab-tecnico" role="tabpanel" aria-labelledby="t-tecnico" hidden>
-    <section class="card">
-      <h2>Por si te preguntan algo técnico</h2>
-      <p class="hint">No necesitas saberlo de memoria. Abre la pregunta y explícalo con tus palabras.</p>
-      <h2 style="margin-top:4px">Cómo viaja una llamada</h2>
-      <ol class="flow">
-        <li><b>El cliente marca el número de siempre</b><span>El del negocio, el que ya tiene en sus tarjetas y Google.</span></li>
-        <li><b>La línea la pasa a Natalia</b><span>Con un desvío de llamadas. En Telmex se llama «Sígueme».</span></li>
-        <li><b>Natalia escucha, entiende y responde</b><span>Tarda unos 2 segundos en contestar cada frase.</span></li>
-        <li><b>Guarda la cita o el pedido y se despide</b><span>Confirma con el cliente antes de guardar.</span></li>
+    <div class="tab-head"><h2>Si te preguntan</h2><p>Frases listas para responder y las preguntas que más hacen.</p></div>
+    <section class="card keys" aria-labelledby="keysTitle">
+      <p class="label">Dilo así</p>
+      <h2 id="keysTitle">Frases clave</h2>
+      <ol>
+        <li>«Usa la misma inteligencia artificial de ChatGPT, pero entrenada para atender tu negocio por teléfono».</li>
+        <li>«Tu número no cambia. Tu línea le pasa a Natalia las llamadas que tú no alcanzas a contestar».</li>
+        <li>«Nunca guarda nada sin confirmarlo: repite el resumen y espera el sí del cliente».</li>
+        <li>«Solo dice lo que tú le enseñas: tus precios, tus horarios y tus servicios».</li>
+        <li>«Contesta varias llamadas al mismo tiempo. La probamos con tres a la vez y respondió igual de rápido».<small>Si piden más: para mucho volumen se usa un servidor más grande.</small></li>
+        <li>«Si tu negocio lo necesita, también atiende en inglés».</li>
       </ol>
     </section>
 
-    <section class="card faq">
+    <section class="card faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Preguntas frecuentes</h2>
       <details><summary>¿Cómo se pasa la llamada a Natalia?</summary>
-        <p>Con el desvío de llamadas de la línea del negocio. Se puede elegir:</p>
-        <ul><li><b>Siempre:</b> Natalia contesta todo.</li><li><b>Si nadie contesta:</b> suena primero en el negocio y, si no contestan, pasa a Natalia.</li><li><b>Si está ocupado:</b> cuando ya hay alguien en otra llamada.</li></ul>
-        <p class="say">«Tu número no cambia. Solo le decimos a tu línea que, cuando no puedas contestar, pase la llamada a Natalia».</p></details>
+        <p>Con el desvío de llamadas de la línea del negocio (en Telmex se llama «Sígueme»). Se elige una opción:</p>
+        <ul><li><b>Siempre:</b> Natalia contesta todo.</li><li><b>Si nadie contesta:</b> suena primero en el negocio y, si no contestan, pasa a Natalia.</li><li><b>Si está ocupado:</b> cuando ya hay alguien en otra llamada.</li></ul></details>
       <details><summary>¿Cuántas llamadas contesta al mismo tiempo?</summary>
-        <p>Probamos <b>3 llamadas al mismo tiempo</b> y las tres se atendieron bien, cada una con su conversación, respondiendo en unos 2 segundos. Para negocios con mucho volumen se usa un servidor más grande.</p>
-        <p>Ojo: algunas líneas (como Telmex) solo desvían cierto número de llamadas a la vez. Para mucho volumen conviene usar directamente el número de Natalia.</p></details>
+        <p>Probamos <b>3 llamadas a la vez</b>: las tres se atendieron bien, cada una con su conversación, y respondieron en unos 2 segundos. Para mucho volumen se usa un servidor más grande.</p>
+        <p>Algunas líneas (como Telmex) solo desvían cierto número de llamadas a la vez. Para mucho volumen conviene usar directamente el número de Natalia.</p></details>
       <details><summary>¿Qué tecnología usa?</summary>
-        <ul><li><b>Telnyx:</b> la compañía telefónica que recibe la llamada.</li><li><b>OpenAI</b> (los creadores de ChatGPT): la inteligencia que entiende y decide qué contestar.</li><li><b>Fish Audio:</b> le da la voz natural.</li></ul>
-        <p class="say">«Usa la misma inteligencia artificial de ChatGPT, pero entrenada para atender tu negocio por teléfono».</p></details>
+        <ul><li><b>Telnyx:</b> la compañía telefónica que recibe la llamada.</li><li><b>OpenAI</b> (los creadores de ChatGPT): la inteligencia que entiende y decide qué contestar.</li><li><b>Fish Audio:</b> la voz natural.</li></ul></details>
+      <details><summary>¿Habla otros idiomas?</summary>
+        <p>Sí. Además de español puede atender en inglés, o en ambos según cómo le hable el cliente. Se configura al instalarla.</p></details>
       <details><summary>¿Cómo evita errores?</summary>
-        <ul><li>Repite el resumen y espera un «sí» antes de guardar.</li><li>Solo usa los precios, horarios y productos del negocio.</li><li>Revisa que el horario esté libre o que haya existencia antes de confirmar.</li><li>Si el cliente la interrumpe para corregir, se detiene y escucha.</li><li>No pide datos delicados: tarjetas, contraseñas ni INE.</li><li>En una clínica, si alguien describe una urgencia, le indica llamar al 911.</li></ul></details>
+        <ul><li>Repite el resumen y espera un «sí» antes de guardar.</li><li>Solo usa los precios, horarios y productos del negocio.</li><li>Revisa que el horario esté libre o que haya existencia antes de confirmar.</li><li>Si el cliente la interrumpe para corregir, se detiene y escucha.</li><li>No pide datos delicados: tarjetas, contraseñas ni INE.</li><li>En una clínica, ante una urgencia indica llamar al 911.</li></ul></details>
       <details><summary>¿Qué pasa si algo falla?</summary>
-        <p>Si falla internet o un servicio, Natalia avisa con amabilidad que hubo un problema y termina la llamada en orden; nunca deja al cliente en silencio. Revisamos que todo funcione.</p></details>
+        <p>Natalia avisa con amabilidad que hubo un problema y termina la llamada en orden. Nunca deja al cliente en silencio.</p></details>
       <details><summary>¿Funciona con ruido o acentos?</summary>
         <p>Sí. Filtra el ruido de fondo y entiende el español de México. Si no escucha bien, pide que repitan.</p></details>
       <details><summary>¿Se puede pasar la llamada a una persona?</summary>
-        <p>Sí, se configura para que, si el cliente lo pide o Natalia no puede resolver, transfiera la llamada a alguien del negocio.</p></details>
+        <p>Sí. Si el cliente lo pide o Natalia no puede resolver, transfiere la llamada a alguien del negocio (se configura).</p></details>
       <details><summary>¿Guarda o graba las llamadas?</summary>
-        <p>Guarda lo necesario: la cita o el pedido. Grabar las llamadas es opcional. El negocio debe tener su aviso de privacidad, como con cualquier sistema.</p></details>
-      <details><summary>¿Cuánto puede durar una llamada?</summary>
-        <p>Hasta 5 minutos. Una cita o pedido normal toma entre 2 y 3 minutos.</p></details>
+        <p>Guarda lo necesario: la cita o el pedido. Grabar es opcional. El negocio debe tener su aviso de privacidad, como con cualquier sistema.</p></details>
+      <details><summary>¿Cuánto dura una llamada?</summary>
+        <p>Una cita o pedido normal toma entre 2 y 3 minutos. El máximo es de 5 minutos.</p></details>
     </section>
   </div>
 
   <!-- ============ PRECIOS ============ -->
   <div class="tab" id="tab-precios" role="tabpanel" aria-labelledby="t-precios" hidden>
+    <div class="tab-head"><h2>Precios</h2><p>Recomienda un plan en segundos y ofrece complementos.</p></div>
     <section class="card">
       <h2>¿Qué plan le conviene?</h2>
       <p class="hint">Pregúntale al cliente cuántas llamadas recibe en un día normal.</p>
@@ -696,16 +719,16 @@
     { name: "Call center", perDay: 80, perMonth: 2500, price: 29990, from: true, for: "Call centers y empresas con mucho volumen (se cotiza)" },
   ];
   const ADDONS = [
-    ["💬", "Agente de WhatsApp", "Contesta mensajes, agenda y toma pedidos por WhatsApp.", "$9,000 – $15,000", "$1,500 + mensajes"],
-    ["🔔", "Confirmaciones y recordatorios", "Manda la confirmación de la cita y un recordatorio un día antes.", "$2,500", "Según volumen"],
-    ["📅", "Google Calendar, Sheets o Gmail", "Las citas y pedidos aparecen en sus herramientas de Google.", "$3,500 – $6,000", "$300"],
-    ["👥", "CRM o base de datos", "Guarda a cada cliente en su sistema (HubSpot, Zoho, Kommo, Odoo o propio).", "$8,000 – $20,000", "$600"],
-    ["🧾", "Punto de venta", "El pedido llega directo a caja o cocina.", "$10,000 – $25,000", "$800"],
-    ["🙋", "Pasar la llamada a una persona", "Si el cliente lo pide, transfiere la llamada al negocio.", "$2,000", "—"],
-    ["📍", "Número o sucursal adicional", "Otra línea o sucursal con su propia información.", "—", "$500"],
-    ["🎙️", "Voz de marca", "Una voz especial para el negocio.", "$3,000", "—"],
-    ["⚙️", "Automatización a medida", "Por ejemplo: avisar al encargado, generar reportes o enviar cotizaciones.", "$5,000 – $15,000", "$500"],
-    ["🧩", "Software a la medida", "Inventario, panel de control, app o sistema propio.", "Desde $30,000", "Mantenimiento 10%"],
+    ["chat", "Agente de WhatsApp", "Contesta mensajes, agenda y toma pedidos por WhatsApp.", "$9,000 – $15,000", "$1,500 + mensajes"],
+    ["bell", "Confirmaciones y recordatorios", "Manda la confirmación de la cita y un recordatorio un día antes.", "$2,500", "Según volumen"],
+    ["calendar", "Google Calendar, Sheets o Gmail", "Las citas y pedidos aparecen en sus herramientas de Google.", "$3,500 – $6,000", "$300"],
+    ["users", "CRM o base de datos", "Guarda a cada cliente en su sistema (HubSpot, Zoho, Kommo, Odoo o propio).", "$8,000 – $20,000", "$600"],
+    ["receipt", "Punto de venta", "El pedido llega directo a caja o cocina.", "$10,000 – $25,000", "$800"],
+    ["user", "Pasar la llamada a una persona", "Si el cliente lo pide, transfiere la llamada al negocio.", "$2,000", "—"],
+    ["pin", "Número o sucursal adicional", "Otra línea o sucursal con su propia información.", "—", "$500"],
+    ["mic", "Voz de marca", "Una voz especial para el negocio.", "$3,000", "—"],
+    ["zap", "Automatización a medida", "Por ejemplo: avisar al encargado, generar reportes o enviar cotizaciones.", "$5,000 – $15,000", "$500"],
+    ["box", "Software a la medida", "Inventario, panel de control, app o sistema propio.", "Desde $30,000", "Mantenimiento 10%"],
   ];
   const money = (n) => "$" + n.toLocaleString("es-MX");
   function renderPlans(pick) {
@@ -737,7 +760,7 @@
   $("addons").replaceChildren(...ADDONS.map(([ic, name, what, setup, monthly]) => {
     const el = document.createElement("div"); el.className = "addon";
     el.innerHTML = '<div class="top"><span></span><div><b></b><span class="what"></span></div></div><div class="cost"><span>Instalación: <b></b></span><span>Mensual: <b></b></span></div>';
-    el.querySelector(".top > span").textContent = ic; el.querySelector(".top b").textContent = name; el.querySelector(".what").textContent = what;
+    el.querySelector(".top > span").innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg>`; el.querySelector(".top b").textContent = name; el.querySelector(".what").textContent = what;
     const [s, m] = el.querySelectorAll(".cost b"); s.textContent = setup; m.textContent = monthly;
     return el;
   }));
