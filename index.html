@@ -232,6 +232,10 @@
         <div>
           <p class="label" id="demoLabel">Negocio que contestará</p>
           <div class="options demos" role="radiogroup" aria-labelledby="demoLabel" id="demos"></div>
+          <div id="restaurantLanguage" hidden>
+            <label class="switch"><input type="checkbox" id="italianMode" role="switch"><span>Lobos Pizza en italiano</span></label>
+            <a href="./italiano/" target="_blank" rel="noopener" class="hint">Abrir la página pública en italiano</a>
+          </div>
         </div>
         <div>
           <p class="label" id="voiceLabel">Voz</p>
@@ -463,6 +467,11 @@
       "Escucha el resumen con el total y confirma.",
       "«Es todo». Se despide con la grabación y cuelga sola."],
       extra: "Para lucirte: cambia algo a media orden («mejor que sea grande»). Corrige el pedido y el total." },
+    "restaurant-it": { name: "Lobos Pizza · Italiano", script: [
+      "«Buongiorno, quanto costa il pacchetto numero uno?»",
+      "«Vorrei ordinare il pacchetto numero uno, da ritirare in pizzeria».",
+      "Ascolta il riepilogo. Se è corretto, rispondi «Sì, confermo».",
+    ], extra: "Se vuoi solo fare una domanda, puoi dire «È tutto, grazie»." },
     "call-center": { name: "Call center Red Demo", desc: "Soporte, ventas y facturación de internet", script: [
       "«Desde ayer no tengo internet; ya reinicié el módem».",
       "Cuando pida datos: cuenta 1002, código postal 42186.",
@@ -603,15 +612,29 @@
     if (desc) { const s = document.createElement("small"); s.textContent = desc; b.append(s); }
     b.onclick = onSelect; return b;
   }
-  const voiceLabel = (k) => (voices.find((v) => v.key === k) || {}).label || k;
+  const voiceLabel = (k) => config.profile === "restaurant-it" ? "italiana de Fish Audio" : (voices.find((v) => v.key === k) || {}).label || k;
   function render() {
     const demos = ORDER.filter((p) => !config.profiles || config.profiles.includes(p));
-    $("demos").replaceChildren(...demos.map((p) => option(DEMOS[p].name, DEMOS[p].desc, config.profile === p, () => apply({ profile: p }))));
-    $("voices").replaceChildren(...voices.map((v) => {
+    const italian = config.profile === "restaurant-it";
+    const restaurant = italian || config.profile === "restaurant";
+    $("demos").replaceChildren(...demos.map((p) => option(DEMOS[p].name, DEMOS[p].desc, config.profile === p || (p === "restaurant" && italian), () => {
+      if (p !== "restaurant" || !restaurant) apply({ profile: p });
+    })));
+    $("restaurantLanguage").hidden = !restaurant || !config.profiles?.includes("restaurant-it");
+    $("italianMode").checked = italian;
+    const shownVoices = italian ? [{ key: config.voice, label: "Voz italiana de Fish Audio" }] : voices;
+    $("voices").replaceChildren(...shownVoices.map((v) => {
       const row = document.createElement("div"); row.className = "voice";
       const play = document.createElement("button"); play.type = "button"; play.className = "secondary play"; play.textContent = "▶ Escuchar";
       play.setAttribute("aria-label", `Escuchar ${v.label}`); play.onclick = () => playSample(v.key, play);
-      row.append(option(v.label, "", config.voice === v.key, () => apply({ voice: v.key })), play); return row;
+      if (italian) {
+        const label = document.createElement("span");
+        label.textContent = v.label;
+        row.append(label);
+      } else {
+        row.append(option(v.label, "", config.voice === v.key, () => apply({ voice: v.key })));
+      }
+      row.append(play); return row;
     }));
     const d = DEMOS[config.profile];
     const line = $("selectedLine"); line.replaceChildren("Contestará: ");
@@ -627,7 +650,7 @@
     if (!config || busy) return;
     const next = { profile: change.profile || config.profile, voice: change.voice || config.voice };
     if (next.profile === config.profile && next.voice === config.voice) return;
-    busy = true; document.querySelectorAll(".option").forEach((o) => o.setAttribute("aria-busy", "true"));
+    busy = true; $("italianMode").disabled = true; document.querySelectorAll(".option").forEach((o) => o.setAttribute("aria-busy", "true"));
     try {
       const res = await api("/demo/config", "PUT", { profile: next.profile, voice: next.voice, revision: config.revision });
       if (res.status === 409) {
@@ -637,10 +660,10 @@
       }
       config = { ...config, ...(await res.json()) };
       render();
-      message(`Listo: la próxima llamada la contesta ${DEMOS[config.profile]?.name || config.profile} con la voz ${voiceLabel(config.voice)}.`);
+      message(`Listo: la próxima llamada la contesta ${DEMOS[config.profile]?.name || config.profile}.`);
       log(`Activo: ${config.profile} · ${config.voice}`);
     } catch (e) { message(e.message, "bad"); if (config) render(); }
-    finally { busy = false; document.querySelectorAll(".option").forEach((o) => o.removeAttribute("aria-busy")); }
+    finally { busy = false; $("italianMode").disabled = false; document.querySelectorAll(".option").forEach((o) => o.removeAttribute("aria-busy")); }
   }
   async function playSample(voice, btn) {
     if (player) {
@@ -663,6 +686,7 @@
 
   $("wake").onclick = wake;
   $("keep").onchange = (e) => setKeep(e.target.checked);
+  $("italianMode").onchange = (e) => apply({ profile: e.target.checked ? "restaurant-it" : "restaurant" });
   $("keyForm").onsubmit = (e) => {
     e.preventDefault();
     key = $("controlKey").value.trim();
