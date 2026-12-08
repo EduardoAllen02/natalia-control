@@ -3,94 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Attiva la demo telefonica di Lobos Pizza e prova l'assistente vocale in italiano.">
-  <title>Lobos Pizza · Demo telefonica in italiano</title>
-  <style>
-    :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #27211c; background: #f8f4eb; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100svh; display: grid; align-items: center; padding: 28px 18px; }
-    main { width: min(100%, 580px); margin: auto; padding: clamp(26px, 6vw, 54px); background: #fffdf8; border: 1px solid #e4daca; border-top: 6px solid #a82f22; border-radius: 16px; }
-    h1 { margin: 0; font: 700 clamp(2.4rem, 8vw, 4rem)/1.08 Georgia, serif; letter-spacing: -.04em; }
-    p { margin: 18px 0; }
-    .actions { display: grid; gap: 12px; margin-top: 30px; }
-    button, .call { min-height: 52px; padding: 12px 16px; border: 0; border-radius: 8px; background: #a82f22; color: white; font: inherit; font-weight: 700; text-align: center; cursor: pointer; text-decoration: none; }
-    button:hover, .call:hover { background: #88251b; }
-    button:disabled { background: #ecdcd6; color: #653c32; cursor: wait; }
-    :focus-visible { outline: 3px solid #153a2e; outline-offset: 4px; }
-    #status { min-height: 3em; color: #51463c; font-size: .95rem; }
-    .example { border-top: 1px solid #e4daca; padding-top: 16px; margin-bottom: 0; }
-    [hidden] { display: none !important; }
-  </style>
+  <link rel="canonical" href="https://natem-ai.com/natalia/demo/">
+  <meta http-equiv="refresh" content="0; url=https://natem-ai.com/natalia/demo/?lang=it&amp;voice=it">
+  <title>Natalia – Demo dal vivo</title>
 </head>
 <body>
-  <main>
-    <h1>Lobos Pizza</h1>
-    <p>Prova il nostro assistente telefonico in italiano. Attiva la demo e, quando è pronta, chiama per chiedere il menu o fare un ordine di prova.</p>
-    <div class="actions">
-      <button id="activate" type="button">Attiva la demo</button>
-      <a class="call" id="call" href="tel:+527713980581" hidden>Chiama il +52 771 398 0581</a>
-    </div>
-    <p id="status" role="status">L’avvio può richiedere circa un minuto. La chiamata è verso un numero messicano.</p>
-    <p class="example">Per iniziare, prova a chiedere «Quanto costa il pacchetto numero uno?»</p>
-  </main>
-  <script>
-    const endpoint = "https://natalia-voice.onrender.com/demo/italiano/status";
-    const button = document.getElementById("activate");
-    const call = document.getElementById("call");
-    const status = document.getElementById("status");
-    let keepAlive;
-    let checking = false;
-
-    async function isReady() {
-      const res = await fetch(endpoint, { cache: "no-store", signal: AbortSignal.timeout(11000) });
-      if (!res.ok) throw new Error("Demo non raggiungibile");
-      return (await res.json()).ready === true;
-    }
-
-    function showReady(ready, message) {
-      call.hidden = !ready;
-      button.hidden = ready;
-      status.textContent = message;
-    }
-
-    async function refresh() {
-      if (document.hidden || call.hidden) return;
-      try {
-        if (await isReady()) return;
-      } catch {}
-      showReady(false, "La demo si è disattivata. Puoi riprovare.");
-      clearInterval(keepAlive);
-    }
-
-    button.addEventListener("click", async () => {
-      if (checking) return;
-      checking = button.disabled = true;
-      status.textContent = "Avvio in corso. Attendi prima di chiamare.";
-      const deadline = Date.now() + 120000;
-      try {
-        while (Date.now() < deadline) {
-          let ready;
-          try {
-            ready = await isReady();
-          } catch {
-            await new Promise(resolve => setTimeout(resolve, 2500));
-            continue;
-          }
-          if (ready) {
-            showReady(true, "La demo è pronta. Puoi chiamare ora.");
-            clearInterval(keepAlive);
-            keepAlive = setInterval(refresh, 4 * 60 * 1000);
-          } else {
-            showReady(false, "La demo in italiano non è attiva in questo momento. Riprova più tardi.");
-          }
-          return;
-        }
-        showReady(false, "La demo sta impiegando più tempo del previsto. Riprova tra poco.");
-      } finally {
-        checking = button.disabled = false;
-      }
-    });
-    document.addEventListener("visibilitychange", refresh);
-  </script>
+  <p><a href="https://natem-ai.com/natalia/demo/?lang=it&amp;voice=it">Apri la demo di Natalia in italiano</a></p>
 </body>
 </html>
