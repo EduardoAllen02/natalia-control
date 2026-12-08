@@ -492,7 +492,7 @@
   const rememberedVoice = { es: "natalia", it: "it-1" };
   const picker = new VoicePicker($("voices"), {
     labels: () => ({ play: "Escuchar", stop: "Detener" }),
-    fetchSample: (profile, voice) => api(`/demo/voice-sample?${new URLSearchParams({ profile, voice })}`),
+    fetchSample: (profile, voice) => api(`/demo/voice-sample?${new URLSearchParams({ profile, voice, v: "lobos-production" })}`),
     onSelect: voice => apply({ voice }),
     onError: () => message("No se pudo reproducir esta muestra.", "bad"),
   });
